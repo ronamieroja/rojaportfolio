@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Lechon Paksiw</title>
+  <style>
+    /* === Reset & Base Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #d35400;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    /* === Form Styling === */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #e67e22;
+      outline: none;
+    }
+
+    /* === Order Section === */
+    .order-item {
+      background: #fdfdfd;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      margin-bottom: 15px;
+    }
+    .price {
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    /* === Checkbox & Radio === */
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 8px;
+    }
+    .checkbox-group label, .radio-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* === Total & Submit === */
+    .total {
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: right;
+      margin: 20px 0;
+      color: #e74c3c;
+    }
+    button {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #d35400;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Lechon Paksiw Order Form</h1>
+    <p class="subtitle">Tangy, savory, and made from crispy lechon leftovers!</p>
+
+    <form id="orderForm">
+      <!-- Customer Info -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone number">Phone Number</label>
+        <input type="phone number" id="phone" name="phone" required />
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Pickup/Delivery Date</label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <!-- Order Details -->
+      <h2 style="margin: 25px 0 15px; color: #e67e22;">Order Details</h2>
+
+      <div class="order-item">
+        <label for="quantity">Lechon Paksiw (1 tray serves 5-6 pax)</label>
+        <select id="quantity" name="quantity">
+          <option value="0">0 trays</option>
+          <option value="1" selected>1 tray - ₱850</option>
+          <option value="2">2 trays - ₱1,650</option>
+          <option value="3">3 trays - ₱2,400</option>
+          <option value="4">4 trays - ₱3,100</option>
+          <option value="5">5 trays - ₱3,750</option>
+        </select>
+        <p class="price">₱850 per tray</p>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="form-group">
+        <label>Add-ons (Optional)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="100" class="addon"> Steamed Rice (₱100)</label>
+          <label><input type="checkbox" value="50" class="addon"> Extra Paksiw Sauce (₱50)</label>
+          <label><input type="checkbox" value="150" class="addon"> Atchara (₱150)</label>
+          <label><input type="checkbox" value="200" class="addon"> Lechon Skin (extra crispy, ₱200)</label>
+        </div>
+      </div>
+
+      <!-- Delivery Option -->
+      <div class="form-group">
+        <label>Delivery or Pickup?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="delivery" value="pickup" checked> Pickup (Free)</label>
+          <label><input type="radio" name="delivery" value="delivery"> Delivery (+₱120)</label>
+        </div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-group">
+        <label for="notes">Special Requests (e.g., less salt, no liver)</label>
+        <textarea id="notes" rows="3" placeholder="Type here..."></textarea>
+      </div>
+
+      <!-- Total & Submit -->
+      <div class="total" id="totalPrice">Total: ₱850</div>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <!-- JavaScript for Live Total Calculation -->
+  <script>
+    const form = document.getElementById('orderForm');
+    const quantitySelect = document.getElementById('quantity');
+    const addons = document.querySelectorAll('.addon');
+    const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+    const totalDisplay = document.getElementById('totalPrice');
+
+    function calculateTotal() {
+      // Base price from quantity
+      const qty = parseInt(quantitySelect.value);
+      const basePrice = qty * 850;
+
+      // Add-ons
+      let addonTotal = 0;
+      addons.forEach(addon => {
+        if (addon.checked) {
+          addonTotal += parseInt(addon.value);
+        }
+      });
+
+      // Delivery fee
+      const deliveryFee = document.querySelector('input[name="delivery"]:checked').value === 'delivery' ? 120 : 0;
+
+      // Final total
+      const total = basePrice + addonTotal + deliveryFee;
+      totalDisplay.textContent = `Total: ₱${total.toLocaleString()}`;
+    }
+
+    // Run on change
+    quantitySelect.addEventListener('change', calculateTotal);
+    addons.forEach(addon => addon.addEventListener('change', calculateTotal));
+    deliveryRadios.forEach(radio => radio.addEventListener('change', calculateTotal));
+
+    // Initial calculation
+    calculateTotal();
+
+    // Form submit (demo alert)
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`Thank you, ${name}! Your Lechon Paksiw order has been received.\nTotal: ${totalDisplay.textContent}\nWe'll contact you soon!`);
+    });
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lechon Paksiw ni Lola Order Form</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: url('https://images.unsplash.com/photo-1606890658317-7f5b4c0b9635?w=1600&q=80') center/cover no-repeat fixed;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border: 8px solid #8B4513;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(45deg, #B22222, #FF4500);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 2.5em;
+      letter-spacing: 3px;
+      text-shadow: 3px 3px 0px #000;
+    }
+    .header span { font-size: 1.4em; color: #FFD700; }
+    .content { padding: 35px; }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+      color: #8B0000;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: 3px solid #8B4513;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #FFF8DC;
+    }
+    .order-box {
+      background: #FFFACD;
+      padding: 25px;
+      border-radius: 20px;
+      margin: 20px 0;
+      border: 4px dashed #B22222;
+    }
+    table {
+      width: 100%;
+      margin: 30px 0;
+      background: white;
+      border-collapse: collapse;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    th {
+      background: #8B0000;
+      color: #FFD700;
+      padding: 18px;
+      font-size: 1.4em;
+    }
+    td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 2px solid #B22222;
+    }
+    .total-row {
+      background: #FF4500 !important;
+      color: white;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+    button {
+      background: #B22222;
+      color: #FFD700;
+      padding: 20px 50px;
+      border: none;
+      border-radius: 50px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    button:hover { background: #8B0000; transform: scale(1.05); transition: 0.3s; }
+
+    #receipt {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border: 10px double #FFD700;
+      padding: 40px;
+      z-index: 9999;
+      box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 40px;
+      background: #B22222;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    LECHON PAKSIW <br><span>NI Rhona</span>
+  </div>
+
+  <div class="content">
+    <form id="orderForm">
+      <label>Full Name *</label>
+      <input type="text" id="name" required />
+
+      <label>Contact Number *</label>
+      <input type="text" id="contact" placeholder="09xxxxxxxxx" required />
+
+      <label>Delivery Address *</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <div class="order-box">
+        <label>Lechon Paksiw Size</label>
+        <select id="size" onchange="calcTotal()">
+          <option value="Small">Small (Good for 3-5 pax) - ₱550</option>
+          <option value="Medium">Medium (Good for 8-10 pax) - ₱950</option>
+          <option value="Large">Large (Good for 15-20 pax) - ₱1,800</option>
+          <option value="Bilao">Bilao Size (30+ pax) - ₱3,500</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" id="qty" min="1" value="1" onchange="calcTotal()" />
+
+        <label>Extra Mang Tomas Sauce?</label>
+        <input type="checkbox" id="sauce" value="80" onchange="calcTotal()"> Yes (+₱80 per bottle)
+
+        <label>With Rice?</label>
+        <select id="rice" onchange="calcTotal()">
+          <option value="0">No Rice</option>
+          <option value="100">5 cups steamed rice (+₱100)</option>
+          <option value="180">10 cups steamed rice (+₱180)</option>
+          <option value="350">20 cups steamed rice (+₱350)</option>
+        </select>
+      </div>
+
+      <label>Payment Method</label>
+      <select id="payment">
+        <option>Cash on Delivery</option>
+        <option>GCash (0917-XXX-XXXX)</option>
+        <option>Pick-up (Save ₱100 delivery fee)</option>
+      </select>
+
+      <table>
+        <tr><th>ORDER SUMMARY</th><th>PRICE</th></tr>
+        <tr><td>Lechon Paksiw (<span id="showSize">Small</span>) × <span id="showQty">1</span></td>
+            <td>₱<span id="basePrice">550</span></td></tr>
+        <tr><td>Extra Sauce</td><td>₱<span id="saucePrice">0</span></td></tr>
+        <tr><td>Rice</td><td>₱<span id="ricePrice">0</span></td></tr>
+        <tr class="total-row">
+          <td>TOTAL AMOUNT</td>
+          <td>₱<span id="totalAmount">550</span></td>
+        </tr>
+      </table>
+
+      <button type="button" onclick="generateReceipt()">ORDER NA! I-PRINT ANG RESIBO</button>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt -->
+<div id="receipt">
+  <div class="close-btn" onclick="document.getElementById('receipt').style.display='none'">X</div>
+  <h1 style="color:#B22222; text-align:center;">LECHON PAKSIW NI Rhona</h1>
+  <h2 style="text-align:center; color:#FFD700; background:#8B0000; padding:15px;">OFFICIAL RESIBO</h2>
+  <p><strong>Customer:</strong> <span id="rName"></span></p>
+  <p><strong>Contact:</strong> <span id="rContact"></span></p>
+  <p><strong>Address:</strong> <span id="rAddress"></span></p>
+  <hr style="border:2px solid #FFD700;">
+  <p><strong>Order:</strong> <span id="rSize"></span> × <span id="rQty"></span></p>
+  <p><strong>Extra Sauce:</strong> <span id="rSauce">No</span></p>
+  <p><strong>Rice:</strong> <span id="rRice">None</span></p>
+  <p><strong>Payment:</strong> <span id="rPayment"></span></p>
+  <hr style="border:2px solid #FFD700;">
+  <h1 style="text-align:right; color:#B22222;">TOTAL: ₱<span id="rTotal">550</span></h1>
+  <p style="text-align:center; font-size:1.5em; color:#8B0000; margin-top:30px;">
+    Salamat po sa order! <br>
+    Handang-handa na ang Lechon Paksiw ni Rhona! 
+  </p>
+  <p style="text-align:center; color:#666;">Order Date: <span id="orderDate"></span></p>
+</div>
+
+<script>
+function calcTotal() {
+  const prices = { "Small":550, "Medium":950, "Large":1800, "Bilao":3500 };
+  const size = document.getElementById("size").value;
+  const qty = parseInt(document.getElementById("qty").value) || 1;
+  const base = prices[size] * qty;
+
+  const sauce = document.getElementById("sauce").checked ? 80 : 0;
+  const rice = parseInt(document.getElementById("rice").value) || 0;
+
+  const total = base + sauce + rice;
+
+  document.getElementById("showSize").textContent = size;
+  document.getElementById("showQty").textContent = qty;
+  document.getElementById("basePrice").textContent = base;
+  document.getElementById("saucePrice").textContent = sauce;
+  document.getElementById("ricePrice").textContent = rice;
+  document.getElementById("totalAmount").textContent = total;
+}
+
+function generateReceipt() {
+  if (!document.getElementById("name").value || !document.getElementById("contact").value || !document.getElementById("address").value) {
+    alert("Kulang ang details! Punan muna lahat.");
+    return;
+  }
+  calcTotal();
+
+  document.getElementById("rName").textContent = document.getElementById("name").value;
+  document.getElementById("rContact").textContent = document.getElementById("contact").value;
+  document.getElementById("rAddress").textContent = document.getElementById("address").value;
+  document.getElementById("rSize").textContent = document.getElementById("size").value + " Size";
+  document.getElementById("rQty").textContent = document.getElementById("qty").value;
+  document.getElementById("rSauce").textContent = document.getElementById("sauce").checked ? "Yes" : "No";
+  document.getElementById("rRice").textContent = document.getElementById("rice").options[document.getElementById("rice").selectedIndex].text;
+  document.getElementById("rPayment").textContent = document.getElementById("payment").value;
+  document.getElementById("rTotal").textContent = document.getElementById("totalAmount").textContent;
+  document.getElementById("orderDate").textContent = new Date().toLocaleString();
+
+  document.getElementById("receipt").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+images.unsplash.com

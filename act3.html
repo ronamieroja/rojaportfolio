@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Lechon Paksiw</title>
+  <style>
+    /* === Reset & Base Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #d35400;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    /* === Form Styling === */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #e67e22;
+      outline: none;
+    }
+
+    /* === Order Section === */
+    .order-item {
+      background: #fdfdfd;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      margin-bottom: 15px;
+    }
+    .price {
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    /* === Checkbox & Radio === */
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 8px;
+    }
+    .checkbox-group label, .radio-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* === Total & Submit === */
+    .total {
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: right;
+      margin: 20px 0;
+      color: #e74c3c;
+    }
+    button {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #d35400;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Lechon Paksiw Order Form</h1>
+    <p class="subtitle">Tangy, savory, and made from crispy lechon leftovers!</p>
+
+    <form id="orderForm">
+      <!-- Customer Info -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required />
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Pickup/Delivery Date</label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <!-- Order Details -->
+      <h2 style="margin: 25px 0 15px; color: #e67e22;">Order Details</h2>
+
+      <div class="order-item">
+        <label for="quantity">Lechon Paksiw (1 tray serves 5-6 pax)</label>
+        <select id="quantity" name="quantity">
+          <option value="0">0 trays</option>
+          <option value="1" selected>1 tray - ₱850</option>
+          <option value="2">2 trays - ₱1,650</option>
+          <option value="3">3 trays - ₱2,400</option>
+          <option value="4">4 trays - ₱3,100</option>
+          <option value="5">5 trays - ₱3,750</option>
+        </select>
+        <p class="price">₱850 per tray</p>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="form-group">
+        <label>Add-ons (Optional)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="100" class="addon"> Steamed Rice (₱100)</label>
+          <label><input type="checkbox" value="50" class="addon"> Extra Paksiw Sauce (₱50)</label>
+          <label><input type="checkbox" value="150" class="addon"> Atchara (₱150)</label>
+          <label><input type="checkbox" value="200" class="addon"> Lechon Skin (extra crispy, ₱200)</label>
+        </div>
+      </div>
+
+      <!-- Delivery Option -->
+      <div class="form-group">
+        <label>Delivery or Pickup?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="delivery" value="pickup" checked> Pickup (Free)</label>
+          <label><input type="radio" name="delivery" value="delivery"> Delivery (+₱120)</label>
+        </div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-group">
+        <label for="notes">Special Requests (e.g., less salt, no liver)</label>
+        <textarea id="notes" rows="3" placeholder="Type here..."></textarea>
+      </div>
+
+      <!-- Total & Submit -->
+      <div class="total" id="totalPrice">Total: ₱850</div>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <!-- JavaScript for Live Total Calculation -->
+  <script>
+    const form = document.getElementById('orderForm');
+    const quantitySelect = document.getElementById('quantity');
+    const addons = document.querySelectorAll('.addon');
+    const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+    const totalDisplay = document.getElementById('totalPrice');
+
+    function calculateTotal() {
+      // Base price from quantity
+      const qty = parseInt(quantitySelect.value);
+      const basePrice = qty * 850;
+
+      // Add-ons
+      let addonTotal = 0;
+      addons.forEach(addon => {
+        if (addon.checked) {
+          addonTotal += parseInt(addon.value);
+        }
+      });
+
+      // Delivery fee
+      const deliveryFee = document.querySelector('input[name="delivery"]:checked').value === 'delivery' ? 120 : 0;
+
+      // Final total
+      const total = basePrice + addonTotal + deliveryFee;
+      totalDisplay.textContent = `Total: ₱${total.toLocaleString()}`;
+    }
+
+    // Run on change
+    quantitySelect.addEventListener('change', calculateTotal);
+    addons.forEach(addon => addon.addEventListener('change', calculateTotal));
+    deliveryRadios.forEach(radio => radio.addEventListener('change', calculateTotal));
+
+    // Initial calculation
+    calculateTotal();
+
+    // Form submit (demo alert)
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`Thank you, ${name}! Your Lechon Paksiw order has been received.\nTotal: ${totalDisplay.textContent}\nWe'll contact you soon!`);
+    });
+  </script>
+
+</body>
+</html>

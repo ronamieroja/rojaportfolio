@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212; /* Dark background */
+            color: #e0e0e0; /* Light text for contrast */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Container for centering content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: #1e1e1e; /* Dark nav */
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #007bff;
+        }
+        nav ul {
+            list-style: none;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 25px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #007bff;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        nav ul li a:hover {
+            color: #007bff;
+            transform: translateY(-2px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 120px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Home Section */
+        #home {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); /* Dark gradient */
+            border-radius: 15px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            color: white;
+        }
+        #home .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2); }
+            50% { box-shadow: 0 8px 35px rgba(255, 255, 255, 0.4); }
+        }
+        #home .profile-pic:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(255, 255, 255, 0.4);
+        }
+        #home h1 {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        #home p {
+            font-size: 1.2em;
+            max-width: 700px;
+            font-weight: 300;
+        }
+        #home a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        #home a:hover {
+            background-color: white;
+            color: #2c3e50;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* About Me Section */
+        #about {
+            background-color: #1e1e1e; /* Dark section */
+            border-radius: 15px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-left: 5px solid #28a745;
+        }
+        #about .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #28a745;
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        #about .profile-pic:hover {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        #about h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #28a745;
+        }
+        #about p {
+            font-size: 1.1em;
+            max-width: 700px;
+            font-weight: 300;
+            color: #b0b0b0;
+        }
+        
+        /* Projects Section */
+        #projects {
+            background-color: #1e1e1e; /* Dark section */
+            border-radius: 15px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-top: 5px solid #dc3545;
+        }
+        #projects h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #dc3545;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+        }
+        .project {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%); /* Dark gradient */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(192, 57, 43, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+        .project::before {
+            content: '🚀';
+            font-size: 2em;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .project:hover::before {
+            transform: rotate(360deg) scale(1.2);
+            opacity: 1;
+        }
+        .project:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(192, 57, 43, 0.5);
+        }
+        .project h3, .project h4 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+        .project a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+        .project a:hover {
+            border-bottom-color: white;
+        }
+        
+        /* Contacts Section */
+        #contacts {
+            background-color: #1e1e1e; /* Dark section */
+            border-radius: 15px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-right: 5px solid #6f42c1;
+        }
+        #contacts h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #6f42c1;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 1.1em;
+            font-weight: 400;
+            color: #b0b0b0;
+        }
+        .contact-info a {
+            color: #6f42c1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .contact-info a:hover {
+            color: #5a32a3;
+            animation: wiggle 0.6s ease-in-out;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #1e1e1e; /* Dark footer */
+            color: #b0b0b0;
+            font-weight: 300;
+            border-top: 3px solid #007bff;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Additional CSS for Enhanced Effects */
+        /* Button Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Typing Animation for Home Text */
+        .typing {
+            overflow: hidden;
+            border-right: 2px solid;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+        
+        /* Parallax Effect for Background (if added) */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Tooltip for Links */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul li {
+                display: block;
+                margin: 15px 0;
+            }
+            section {
+                padding: 100px 15px 40px;
+            }
+            #home .profile-pic {
+                width: 140px;
+                height: 140px;
+            }
+            #about .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            #home h1 {
+                font-size: 2.5em;
+            }
+            #about h1 {
+                font-size: 2em;
+            }
+            #projects h2, #contacts h2 {
+                font-size: 2em;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .typing {
+                animation: none;
+                border-right: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contacts">Contacts</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section id="home">
+        <div class="container">
+            <img src="roja.jpg" alt="Profile Picture" class="profile-pic">
+            <h1>Welcome to My Portfolio</h1>
+            <p class="typing">Hi, ronamie roja</p>
+            <p>BSIT-1F</p>
+            <a href="#about" class="ripple">Learn More</a>
+        </div>
+    </section>
+    
+    <section id="about">
+        <div class="container">
+            <img src="roja.jpg" alt="Profile Picture" class="profile-pic">
+            <h1>About Me</h1>
+            <p>My name is Ronamie Roja, a first-year college student at Occidental Mindoro State College (OMSC).
+			I’m a creative and curious person who enjoys learning, meeting new people, and exploring new experiences.
+			One of my favorite hobbies is creating and watching TikTok content, where I express myself through dancing,
+			lip-syncing, and joining fun trends. As a student, I’m focused on developing my skills, discovering my strengths,
+			and shaping my future one step at a time. This is only the start of my journey, and I’m excited for everything that lies ahead.
+            </p>
+        </div>
+    </section>
+    
+    <section id="projects">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project">
+                    <h3>Act 1</h3>
+                    <a href="file:///E:/kathleen%20portfolio/act1.html" class="tooltip">View <span class="tooltiptext">Click to view Act 1</span></a>
+                </div>
+                
+                <div class="project">
+                    <h3>Act 2</h3>
+                    <a href="file:///E:/kathleen%20portfolio/act2.html" class="tooltip">View <span class="tooltiptext">Click to view Act 2</span></a>
+                </div>
+                
+                <div class="project">
+                    <h3>Act 3</h3>
+                    <a href="file:///E:/kathleen%20portfolio/act3.html" class="tooltip">View <span class="tooltiptext">Click to view Act 3</span></a>
+                </div>
+                
+                <div class="project">
+                    <h4>JavaScript</h4>
+                    <a href="file:///E:/kathleen%20portfolio/javascript.html" class="tooltip">View <span class="tooltiptext">Click to view JavaScript</span></a>
+                </div>
+                
+                <div class="project">
+                    <h4>Act 4</h4>
+                    <a href="file:///E:/kathleen%20portfolio/act4.html" class="tooltip">View <span class="tooltiptext">Click to view Act 4</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contacts">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div class="contact-info">
+                <p>Email: <a href="mailto:kathleenebon@gmail.com">kathleenebon@gmail.com</a></p>
+                <p>Contact #: <a href="tel:0987654321">0987654321</a></p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Kathleen Ebon. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+s
